@@ -181,7 +181,7 @@ export default function NotificationsBell() {
         <div
           role="dialog"
           aria-label="New movies in the last 24 hours"
-          className="absolute right-0 top-full z-50 mt-2 w-[calc(100vw-2.5rem)] max-w-md overflow-hidden rounded-lg border border-line bg-panel shadow-xl shadow-black/50 sm:w-[26rem]"
+          className="fixed left-2 right-2 top-[7.5rem] z-[100] max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-line bg-panel shadow-xl shadow-black/50 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[26rem] sm:max-w-md"
         >
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="text-sm font-bold">

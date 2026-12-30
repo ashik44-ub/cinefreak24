@@ -2,8 +2,24 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard from "@/components/MovieCard";
+import { SITE_URL } from "@/lib/seo";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: GenreProps): Promise<Metadata> {
+  const { slug } = await params;
+  const name = decodeURIComponent(slug).replace(/\b\w/g, (c) => c.toUpperCase());
+  const title = `${name} Movies & TV Shows`;
+  const description = `Best ${name} movies and TV shows on CineFreak24 — ratings, posters, cast and full details.`;
+  const url = `${SITE_URL}/genre/${slug}`;
+  return {
+    title, description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} | CineFreak24`, description, url, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: `${title} | CineFreak24`, description, images: ["/opengraph-image"] },
+  };
+}
 
 interface GenreProps {
   params: Promise<{ slug: string }>;

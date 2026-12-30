@@ -2,8 +2,17 @@ import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard from "@/components/MovieCard";
+import { SITE_URL } from "@/lib/seo";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Browse Movies & TV Shows",
+  description: "Browse all movies and TV shows on CineFreak24 — filter by genre, search titles, sort by rating or year.",
+  alternates: { canonical: `${SITE_URL}/browse` },
+  openGraph: { title: "Browse Movies & TV Shows | CineFreak24", url: `${SITE_URL}/browse`, images: ["/opengraph-image"] },
+};
 
 const PAGE_SIZE = 24;
 

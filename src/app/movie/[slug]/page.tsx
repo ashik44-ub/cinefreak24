@@ -5,6 +5,8 @@ import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard from "@/components/MovieCard";
 import { formatRuntime } from "@/lib/utils";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
@@ -12,13 +14,32 @@ interface DetailProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: DetailProps) {
+export async function generateMetadata({ params }: DetailProps): Promise<Metadata> {
   const { slug } = await params;
   await connectDB();
   const movie = await Movie.findOne({ slug }).lean();
+  if (!movie) return { title: "Movie Not Found", robots: { index: false, follow: false } };
+  const year = movie.year ? ` (${movie.year})` : "";
+  const kind = movie.mediaType === "tv" ? "TV Show" : "Movie";
+  const title = `${movie.title}${year} — Watch & Download ${kind} Online`;
+  const genres = (movie.genres ?? []).filter(Boolean).join(", ");
+  const description = (
+    movie.overview?.trim() ||
+    `${movie.title}${year}${genres ? ` — ${genres}` : ""}. Rating, cast, trailer and full details on CineFreak24.`
+  ).slice(0, 160);
+  const url = `${SITE_URL}/movie/${slug}`;
+  const image = movie.backdrop || movie.poster || "/opengraph-image";
   return {
-    title: movie ? `${movie.title} (${movie.year ?? ""}) — CineFreak` : "Movie — CineFreak",
-    description: movie?.overview?.slice(0, 160) ?? "Movie details on CineFreak.",
+    title,
+    description,
+    keywords: [movie.title, `${movie.title} download`, `${movie.title}${year}`, ...(movie.genres ?? []), "CineFreak24"],
+    alternates: { canonical: url },
+    openGraph: {
+      type: movie.mediaType === "tv" ? "video.tv_show" : "video.movie",
+      siteName: SITE_NAME, title, description, url,
+      images: [{ url: image, alt: `${movie.title} poster` }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -64,8 +85,22 @@ export default async function MovieDetailPage({ params }: DetailProps) {
     grouped.get(key)!.push(link);
   }
 
+  const movieJsonLd = {
+    "@context": "https://schema.org",
+    "@type": isTv ? "TVSeries" : "Movie",
+    name: title,
+    url: `${SITE_URL}/movie/${slug}`,
+    ...(movie.overview ? { description: movie.overview.slice(0, 300) } : {}),
+    ...(movie.poster ? { image: movie.poster } : {}),
+    ...(movie.releaseDate ? { datePublished: movie.releaseDate } : {}),
+    ...(genres.length ? { genre: genres } : {}),
+    ...(cast.length ? { actor: cast.slice(0, 10).map((c) => ({ "@type": "Person", name: c.name })) } : {}),
+    ...(movie.rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: movie.rating, bestRating: 10, ratingCount: Math.max(1, movie.views || 1) } } : {}),
+  };
+
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(movieJsonLd) }} />
       {/* Backdrop header */}
       <section className="relative overflow-hidden">
         {movie.backdrop && (
