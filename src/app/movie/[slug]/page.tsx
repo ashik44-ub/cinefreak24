@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard from "@/components/MovieCard";
+import { AdBanner } from "@/components/AdSlot";
 import { formatRuntime } from "@/lib/utils";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -208,6 +209,8 @@ export default async function MovieDetailPage({ params }: DetailProps) {
             </div>
           </section>
         )}
+
+        <AdBanner slot="movieBanner" className="py-4" />
 
         {/* Download section (general / whole-title links) */}
         <section className="mt-10">

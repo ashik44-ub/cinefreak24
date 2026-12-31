@@ -4,6 +4,7 @@ import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard, { MovieCardData } from "@/components/MovieCard";
 import TrendingCarousel from "@/components/TrendingCarousel";
+import { AdNative } from "@/components/AdSlot";
 import { formatRuntime } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -141,6 +142,8 @@ export default async function Home() {
             />
           </section>
         )}
+
+        <AdNative className="mt-10" />
 
         {/* Latest grid */}
         {latest.length > 0 && (

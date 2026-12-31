@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import ViewTracker from "@/components/ViewTracker";
 import ClickTracker from "@/components/ClickTracker";
+import { AdBanner, AdScripts } from "@/components/AdSlot";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -83,7 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ViewTracker />
         <ClickTracker />
         <Header />
+        <AdBanner slot="headerBanner" className="py-3" />
         <main className="flex-1 w-full">{children}</main>
+        <AdBanner slot="footerBanner" className="py-4" />
         <footer className="border-t border-line bg-panel mt-12">
           <div className="mx-auto max-w-7xl px-4 py-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-zinc-400">
@@ -96,7 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
-        <script data-cfasync="false" src="https://aarems.org/1/9c562358bc2a25639f5158f38088d68d"></script>
+        <AdScripts />
       </body>
     </html>
   );

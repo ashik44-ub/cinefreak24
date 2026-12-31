@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import { Movie } from "@/models/Movie";
 import MovieCard from "@/components/MovieCard";
+import { AdNative } from "@/components/AdSlot";
 import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -133,6 +134,8 @@ export default async function BrowsePage({ searchParams }: BrowseProps) {
           </Link>
         ))}
       </div>
+
+      <AdNative className="mt-6" />
 
       {/* Grid */}
       {movies.length === 0 ? (
