@@ -15,7 +15,6 @@ export const ADS = {
   },
   // Popunder (unit ID 32163625) + Social Bar (unit ID 32163626).
   // Exact srcs copied via Adsterra COPY CODE (2026-12-31).
-  popunderSrc: "https://aarems.org/1/9c562358bc2a25639f5158f38088d68d",
-  socialBarSrc:
-    "https://bancadeltempoidea.org/14/5b4d37b5038b5a0babbe67a6ae693bab",
+  popunderSrc: "", // DISABLED 2026-12-31: served adult dating ads, owner rejected
+  socialBarSrc: "", // DISABLED 2026-12-31: served adult dating ads, owner rejected
 };
