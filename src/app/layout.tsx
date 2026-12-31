@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import ViewTracker from "@/components/ViewTracker";
 import ClickTracker from "@/components/ClickTracker";
+import NavigationProgress from "@/components/NavigationProgress";
 import { AdBanner, AdScripts } from "@/components/AdSlot";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <ViewTracker />
         <ClickTracker />
+        <NavigationProgress />
         <Header />
         <AdBanner slot="headerBanner" className="py-3" />
         <main className="flex-1 w-full">{children}</main>
