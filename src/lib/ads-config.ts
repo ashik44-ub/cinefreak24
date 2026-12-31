@@ -14,8 +14,8 @@ export const ADS = {
     containerId: "container-6005e3d2c53c31737b86e36ba9d96621",
   },
   // Popunder (unit ID 32163625) + Social Bar (unit ID 32163626).
-  popunderSrc:
-    "https://bancadeltempoidea.org/fb/22/a7/fb22a7faeb6f3f8e8ca3f4b90d5cbd4c.js",
+  // Exact srcs copied via Adsterra COPY CODE (2026-12-31).
+  popunderSrc: "https://aarems.org/1/9c562358bc2a25639f5158f38088d68d",
   socialBarSrc:
-    "https://bancadeltempoidea.org/70/33/8c/70338c2d0c3f3d8bfa7a1c9e4b6d2f51.js",
+    "https://bancadeltempoidea.org/14/5b4d37b5038b5a0babbe67a6ae693bab",
 };
